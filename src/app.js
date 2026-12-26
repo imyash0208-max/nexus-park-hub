@@ -22,15 +22,17 @@ app.get('/health', (req, res) => {
 const hubRoutes = require('./routes/HubRoutes');
 app.use('/hub', hubRoutes);
 
-const path = require("path");
+const path = require('path');
 
-// Serve static frontend assets
-app.use(express.static(path.join(__dirname, "public")));
+// Serve static assets (Nexus_park.css, Nexus_park.js, images) from Nexus_Park_Frontend
+const frontendPath = path.join(__dirname, '..', 'Nexus_Park_Frontend');
+app.use(express.static(frontendPath));
 
-// Serve Smart_park.html on root "/"
-app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "public", "Smart_park.html"));
+// Serve Nexus_park.html on root "/"
+app.get('/', (req, res) => {
+  res.sendFile(path.join(frontendPath, 'Nexus_park.html'));
 });
+
 
 
 // 5. Phase 4: 404 Not Found Catch-All Middleware (must sit AFTER all valid routes)
