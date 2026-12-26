@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS PARK — Chandni Chowk Peripheral Hub</title>
+  <link rel="stylesheet" href="Smart_park.css" />
+</head>
+<body>
+  <!-- Particle & Vignette Backdrop -->
+  <canvas id="cyber-particles"></canvas>
+  <div class="cyber-vignette"></div>
+
+  <!-- Left Sliding Sidebar Toggle & Backdrop -->
+  <button id="sidebar-toggle" class="sidebar-arrow-btn" aria-label="Toggle Navigation">
+    <span class="arrow-icon">❯</span>
+  </button>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+  <!-- Left Navigation Sidebar -->
+  <aside id="nexus-sidebar" class="nexus-sidebar">
+    <div class="sidebar-profile" style="--i:1">
+      <div class="profile-avatar">YT</div>
+      <div class="profile-info">
+        <div class="profile-name">Yash Tyagi</div>
+        <div class="profile-role">Node 04 • Lead Architect</div>
+      </div>
+      <span class="profile-status-dot"></span>
+    </div>
+
+    <div>
+      <div class="section-label">DIRECTORY</div>
+      <nav class="sidebar-nav">
+        <a href="https://sfic-website.vercel.app" target="_blank" rel="noopener" class="sidebar-link" style="--i:2">
+          <span class="nav-dot"></span>
+          <span>SFIC</span>
+          <span class="external-icon">↗</span>
+        </a>
+        <a href="#registryCard" id="my-project-link" class="sidebar-link" style="--i:3">
+          <span class="nav-dot"></span>
+          <span>My Project</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Cyber Surfer Mini-Game Launcher -->
+    <div id="openSurferBtn" class="surfer-trigger-card" role="button" tabindex="0">
+      <div class="trigger-icon">🎮</div>
+      <div>
+        <div class="trigger-title">CYBER SURFER</div>
+        <div class="trigger-sub">Click to launch full-screen</div>
+      </div>
+    </div>
+
+    <div class="sidebar-footer" style="--i:4">
+      <div class="contact-card">
+        <div class="contact-title">Get in Touch</div>
+        <div class="contact-links">
+          <a href="mailto:imyash0208@gmail.com" class="contact-item">
+            <span class="contact-bullet">✉</span>
+            <span>imyash0208@gmail.com</span>
+          </a>
+          <a href="https://github.com/imyash0208-max" target="_blank" rel="noopener" class="contact-item">
+            <span class="contact-bullet">💻</span>
+            <span>github.com/imyash0208-max</span>
+          </a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="contact-item">
+            <span class="contact-bullet">🔗</span>
+            <span>LinkedIn Profile</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 3D Holographic Logo & Architect Stage (z-index: 2) -->
+  <div class="hologram-stage" id="hologramStage">
+    <div class="holo-flip-container" id="holoFlipContainer">
+      <!-- Front Face (0°): Central 3D Holographic Globe Core -->
+      <div class="holo-face holo-front">
+        <div class="holo-core-glow"></div>
+        <div class="orbit-ring ring-outer"></div>
+        <div class="orbit-ring ring-mid"></div>
+        <div class="orbit-ring ring-inner"></div>
+
+        <!-- Always-Visible Built-In 3D Holographic Globe Core -->
+        <svg class="nexus-logo-img" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-label="NEXUS Node 04 Core">
+          <defs>
+            <radialGradient id="nexusSphereGrad" cx="42%" cy="38%" r="58%">
+              <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.92"/>
+              <stop offset="32%" stop-color="#38bdf8" stop-opacity="0.6"/>
+              <stop offset="72%" stop-color="#0284c7" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#041229" stop-opacity="0.12"/>
+            </radialGradient>
+            <linearGradient id="nexusArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="50%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#2dd4bf"/>
+            </linearGradient>
+          </defs>
+          <circle cx="200" cy="200" r="142" fill="url(#nexusSphereGrad)" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.85"/>
+          <circle cx="200" cy="200" r="154" fill="none" stroke="url(#nexusArcGrad)" stroke-width="2" stroke-dasharray="14 8" opacity="0.85"/>
+          <circle cx="200" cy="200" r="120" fill="none" stroke="#7dd3fc" stroke-width="1.2" opacity="0.55"/>
+          <ellipse cx="200" cy="200" rx="142" ry="44" fill="none" stroke="#7dd3fc" stroke-width="1.4" opacity="0.65"/>
+          <ellipse cx="200" cy="200" rx="142" ry="96" fill="none" stroke="#38bdf8" stroke-width="1.1" opacity="0.45"/>
+          <ellipse cx="200" cy="200" rx="44" ry="142" fill="none" stroke="#7dd3fc" stroke-width="1.4" opacity="0.65"/>
+          <ellipse cx="200" cy="200" rx="96" ry="142" fill="none" stroke="#38bdf8" stroke-width="1.1" opacity="0.45"/>
+          <line x1="58" y1="200" x2="342" y2="200" stroke="#bae6fd" stroke-width="1.2" opacity="0.55"/>
+          <line x1="200" y1="58" x2="200" y2="342" stroke="#bae6fd" stroke-width="1.2" opacity="0.55"/>
+          <circle cx="104" cy="156" r="4" fill="#ffffff"/>
+          <circle cx="296" cy="156" r="4" fill="#2dd4bf"/>
+          <circle cx="200" cy="104" r="4.5" fill="#38bdf8"/>
+          <circle cx="136" cy="272" r="3.5" fill="#7dd3fc"/>
+          <circle cx="264" cy="272" r="3.5" fill="#ffffff"/>
+          <rect x="116" y="166" width="168" height="68" rx="14" fill="#031126" fill-opacity="0.85" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="200" y="198" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Roboto, sans-serif" font-weight="900" font-size="28" letter-spacing="5">NEXUS</text>
+          <text x="200" y="220" text-anchor="middle" fill="#38bdf8" font-family="Segoe UI, Roboto, sans-serif" font-weight="800" font-size="11" letter-spacing="3.5">NODE 04 • CORE</text>
+        </svg>
+
+        <!-- Custom Image Overlay (Displays seamlessly if nexus_logo.png is in the same folder) -->
+        <img
+          id="nexusLogoImg"
+          src="nexus_logo.png"
+          alt=""
+          class="nexus-logo-img"
+          style="position:absolute;z-index:5;"
+          onerror="this.remove()"
+        />
+
+        <div class="holo-pedestal">
+          <div class="pedestal-ring p1"></div>
+          <div class="pedestal-ring p2"></div>
+          <div class="pedestal-beam"></div>
+        </div>
+      </div>
+
+      <!-- Back Face (180°): Lead Architect Credentials -->
+      <div class="holo-face holo-back">
+        <div class="creator-holo-card">
+          <span class="creator-tag">NEXUS NODE 04 CORE</span>
+          <p>SYSTEM ARCHITECT • EDGE-AI &amp; IOT</p>
+          <h2>YASH TYAGI</h2>
+          <p>Electronics • AI • Full-Stack Dev</p>
+          <div class="creator-links">
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/imyash0208-max" target="_blank" rel="noopener">GitHub</a>
+            <a href="mailto:imyash0208@gmail.com">Email</a>
+            <a href="https://sfic-website.vercel.app" target="_blank" rel="noopener">Portfolio</a>
+          </div>
+          <span class="flip-hint">Hover to lock current face • Drag horizontally or click "Flip Core (180°)"</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Horizontal-Only 2-Slide Viewport -->
+  <main class="horizontal-viewport" id="horizontalViewport">
+    <!-- SLIDE 01: HUB DASHBOARD -->
+    <section class="hud-slide" id="slideDash">
+      <div class="dashboard-shell">
+        <!-- Header Card -->
+        <header class="glass-card tilt-card header-card">
+          <div class="brand-cluster">
+            <div class="np-badge">NP</div>
+            <div class="brand-copy">
+              <span class="corridor-tag">DELHI TRANSIT CORRIDOR • NODE 04</span>
+              <h1>NEXUS PARK — Chandni Chowk Peripheral Hub</h1>
+              <p>Automated Edge-AI Vehicle Gate &amp; Last-Mile Shuttle Transfer Registry</p>
+            </div>
+          </div>
+
+          <div class="header-status">
+            <div class="clock-pill" id="liveClock">00:00:00</div>
+            <div class="status-pill">
+              <span class="pulse-dot" id="statusDot"></span>
+              <span id="statusText">Online • Edge-AI Ready</span>
+            </div>
+            <button type="button" class="btn-flip" id="headerFlipBtn">Flip Core (180°)</button>
+            <button type="button" class="btn-estop" id="estopBtn">E-STOP</button>
+          </div>
+        </header>
+
+        <!-- KPI Metrics Grid -->
+        <section class="kpi-grid">
+          <article class="glass-card tilt-card kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">TOTAL HUB CAPACITY</span>
+              <span class="badge badge-cyan">ZONE A</span>
+            </div>
+            <div class="kpi-value">15</div>
+            <div class="kpi-sub">Digitized Peripheral Bays</div>
+          </article>
+
+          <article class="glass-card tilt-card kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">SLOTS AVAILABLE</span>
+              <span class="badge badge-open" id="slotBadge">OPEN</span>
+            </div>
+            <div class="kpi-value accent-teal" id="slotsAvailVal">15</div>
+            <div class="kpi-sub">Ready for Immediate Entry</div>
+          </article>
+
+          <article class="glass-card tilt-card kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">VEHICLES PARKED INSIDE</span>
+              <span class="badge badge-amber" id="loadBadge">0% FULL</span>
+            </div>
+            <div class="kpi-value accent-amber" id="parkedVal">0</div>
+            <div class="kpi-sub">Active ANPR Sessions</div>
+          </article>
+
+          <article class="glass-card tilt-card kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">CHANDNI CHOWK SHUTTLE</span>
+              <span class="badge badge-active">ACTIVE</span>
+            </div>
+            <div class="kpi-value accent-cyan">Every 5 Min</div>
+            <div class="kpi-sub">Gate B → Red Fort / Town Hall</div>
+          </article>
+        </section>
+
+        <!-- Live Vehicle Registry -->
+        <section class="glass-card registry-card" id="registryCard">
+          <div class="registry-header">
+            <div>
+              <h2>Live Inside-Hub Vehicle Registry</h2>
+              <p>Real-time optical plate, model &amp; driver identity verification</p>
+            </div>
+            <div class="registry-controls">
+              <input
+                type="text"
+                id="searchInput"
+                class="search-input"
+                placeholder="Search plate, car model, or driver..."
+                autocomplete="off"
+              />
+              <button type="button" class="btn-primary" id="simScanBtn">+ Simulate Gate Scan</button>
+              <button type="button" class="btn-secondary" id="simExitBtn">Simulate Exit</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="registry-table">
+              <thead>
+                <tr>
+                  <th>REGISTRATION PLATE</th>
+                  <th>VEHICLE NAME &amp; CLASS</th>
+                  <th>DRIVER IDENTITY</th>
+                  <th>ENTRY TIME</th>
+                  <th>ACTION</th>
+                </tr>
+              </thead>
+              <tbody id="registryBody">
+                <tr>
+                  <td colspan="5" class="empty-state">Awaiting Edge-AI Gate trigger...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- SLIDE 02: 3D CORE & ARCHITECT SHOWCASE -->
+    <section class="hud-slide showcase-slide" id="slideCore">
+      <div class="showcase-hud-bar">
+        <button type="button" class="btn-secondary" id="backToDashBtn">← Back to Hub Telemetry</button>
+        <div class="showcase-hud-actions">
+          <span class="lock-status-pill" id="lockStatusPill">AUTO-FLIP: ACTIVE</span>
+          <button type="button" class="btn-flip" id="stageFlipBtn">Flip Core (180°)</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Slide Switcher Pill -->
+  <nav class="horizontal-nav-pill" aria-label="Dashboard View Switcher">
+    <button type="button" class="nav-dot active" id="navDashBtn">01 • HUB DASHBOARD</button>
+    <span class="nav-sep">|</span>
+    <button type="button" class="nav-dot" id="navCoreBtn">02 • 3D CORE &amp; ARCHITECT (180°)</button>
+  </nav>
+
+  <!-- Full-Screen Cyber Surfer Arcade Modal -->
+  <div id="surferModal" class="surfer-modal-overlay" role="dialog" aria-modal="true">
+    <button type="button" id="closeSurferBtn" class="surfer-close-btn">✕ EXIT GAME</button>
+    <div class="surfer-game-wrapper">
+      <div style="color:#58a6ff;font-weight:bold;margin-bottom:10px;letter-spacing:1px;">
+        CYBER SURFER // NODE-04 ARCADE
+      </div>
+      <div id="surfer-container">
+        <canvas id="surferCanvas" width="360" height="540"></canvas>
+      </div>
+      <div class="surfer-hint">
+        <b>Swipe</b> or use <b>Arrow Keys / WASD</b><br />
+        (Left/Right: Switch Lanes, Up: Jump, Down: Slide)
+      </div>
+    </div>
+  </div>
+
+  <script src="Smart_park.js"></script>
+</body>
+</html>
