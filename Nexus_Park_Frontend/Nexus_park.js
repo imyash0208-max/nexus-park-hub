@@ -120,6 +120,10 @@ if (window.__NEXUS_PARK_INITIALIZED__) {
       simExitBtn.disabled = estop || isExiting || vehicles.length === 0;
     }
 
+    // Plate/name/driver come from a public API, so never inject them as raw HTML
+    const esc = (value) =>
+      String(value ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
     function renderRegistry(hubStats) {
       if (hubStats) {
         totalCapacity = hubStats.totalCapacity;
@@ -146,11 +150,11 @@ if (window.__NEXUS_PARK_INITIALIZED__) {
           const formattedTime = new Date(v.entryTime).toTimeString().slice(0, 8);
           return `
           <tr>
-            <td><span class="plate-tag">${v.plate}</span>${isEv ? '<span class="ev-pill">EV</span>' : ""}</td>
-            <td>${v.vehicleName} <span style="opacity:0.7;font-size:0.8em;">(Bay ${v.bayNumber})</span></td>
-            <td>${v.driverName}</td>
+            <td><span class="plate-tag">${esc(v.plate)}</span>${isEv ? '<span class="ev-pill">EV</span>' : ""}</td>
+            <td>${esc(v.vehicleName)} <span style="opacity:0.7;font-size:0.8em;">(Bay ${esc(v.bayNumber)})</span></td>
+            <td>${esc(v.driverName)}</td>
             <td>${formattedTime}</td>
-            <td><button type="button" class="btn-release" data-id="${v._id}" ${estop ? "disabled" : ""}>Release Bay</button></td>
+            <td><button type="button" class="btn-release" data-id="${esc(v._id)}" ${estop ? "disabled" : ""}>Release Bay</button></td>
           </tr>`;
         })
         .join("");
@@ -297,6 +301,15 @@ if (window.__NEXUS_PARK_INITIALIZED__) {
 
     // Initial hydration on load
     syncDashboardState();
+
+    // Live refresh: shows entries made by the ESP32 gate without reloading
+    let isPolling = false;
+    setInterval(async () => {
+      if (isPolling || document.hidden) return;
+      isPolling = true;
+      await syncDashboardState();
+      isPolling = false;
+    }, 2000);
 
     /* =========================================================
        3. 3D TILT HOVER ON DASHBOARD CARDS
@@ -925,16 +938,16 @@ if (window.__NEXUS_PARK_INITIALIZED__) {
     canvas.addEventListener(
       "touchstart",
       (e) => {
-        touchStartX = e.changedTouches.screenX;
-        touchStartY = e.changedTouches.screenY;
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
       },
       { passive: true }
     );
     canvas.addEventListener(
       "touchend",
       (e) => {
-        const dx = e.changedTouches.screenX - touchStartX;
-        const dy = e.changedTouches.screenY - touchStartY;
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        const dy = e.changedTouches[0].screenY - touchStartY;
         if (Math.abs(dx) < 20 && Math.abs(dy) < 20) {
           handleAction("UP");
           return;
